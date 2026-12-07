@@ -395,3 +395,56 @@ body {
     opacity: 0.55;
   }
 }
+
+/* ---------- Hero copy ---------- */
+.hero-inner {
+  position: relative;
+  z-index: 2; /* above the flower canvas */
+  min-height: calc(100dvh - var(--nav-h));
+  display: flex;
+  align-items: center;
+  pointer-events: none; /* let the cursor reach the flower... */
+}
+
+.hero-copy {
+  max-width: 560px;
+  pointer-events: auto; /* ...except on the text and links */
+}
+
+.hero-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+.hero-rule {
+  display: inline-block;
+  width: 48px;
+  height: 1px;
+  background: var(--ink-faint);
+}
+
+.hero-name {
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(3.75rem, 2rem + 6.5vw, 8.5rem);
+}
+
+.hero-last {
+  color: var(--accent);
+  padding-left: 0.35em; /* a slight indent gives the two lines rhythm */
+}
+
+.hero-role {
+  margin-top: var(--space-6);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.hero-tagline {
+  margin-top: var(--space-3);
+  max-width: 38ch;
+  font-weight: 300;
+}
