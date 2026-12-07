@@ -4,20 +4,20 @@ import { useState } from "react";
 import { AnimatePresence, motion, MotionConfig } from "framer-motion";
 import { ease } from "@/lib/motion";
 import ProjectCard from "@/components/ProjectCard";
-import { categories, projects } from "@/content/projects";
+import { filters, projects } from "@/content/projects";
 
-type Filter = (typeof categories)[number];
+type Filter = (typeof filters)[number];
 
 // Filter tabs plus the project grid.
 export default function WorkGrid() {
   const [filter, setFilter] = useState<Filter>("All");
-  const shown = filter === "All" ? projects : projects.filter((p) => p.categories.includes(filter));
-  const count = (c: Filter) => (c === "All" ? projects.length : projects.filter((p) => p.categories.includes(c)).length);
+  const shown = filter === "All" ? projects : projects.filter((p) => p.group === filter);
+  const count = (c: Filter) => (c === "All" ? projects.length : projects.filter((p) => p.group === c).length);
 
   return (
     <MotionConfig reducedMotion="user">
       <div className="work-filters" role="group" aria-label="Filter projects">
-        {categories.map((c) => (
+        {filters.map((c) => (
           <button
             key={c}
             type="button"

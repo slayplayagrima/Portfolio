@@ -12,7 +12,7 @@ export default function Work() {
         <SectionHeading
           label="Selected work"
           ghost="Work"
-          aside={<p className="t-body section-note">{String(projects.length).padStart(2, "0")} projects across web, AI, data and quant.</p>}
+          aside={<p className="t-body section-note">{String(projects.length).padStart(2, "0")} projects across AI/ML and full-stack development.</p>}
         >
           <span id="work-title">
             Selected <em className="t-italic">work</em>

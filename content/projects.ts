@@ -2,12 +2,15 @@
 // To add a real screenshot, put it in public/work/<slug>.png and set `image`.
 
 export type Category = "Web" | "AI/ML" | "Data" | "Quant";
+// The two groups the Work filters use.
+export type Group = "AI/ML" | "Full Stack";
 
 export type Project = {
   slug: string;
   title: string;
   summary: string;
   categories: Category[];
+  group: Group;
   stack: string[];
   year?: string;
   live?: string;
@@ -16,7 +19,7 @@ export type Project = {
   tint: [string, string];
 };
 
-export const categories: ("All" | Category)[] = ["All", "Web", "AI/ML", "Data", "Quant"];
+export const filters: ("All" | Group)[] = ["All", "AI/ML", "Full Stack"];
 
 export const projects: Project[] = [
   {
@@ -25,6 +28,7 @@ export const projects: Project[] = [
     summary:
       "A real-time trading simulator: live market prices over WebSockets, buy and sell execution, server-side PnL and portfolio analytics.",
     categories: ["Web", "Quant"],
+    group: "Full Stack",
     stack: ["React", "TypeScript", "Node.js", "PostgreSQL", "Prisma", "Socket.IO"],
     year: "2025",
     live: "https://ascendproject.vercel.app/",
@@ -36,6 +40,7 @@ export const projects: Project[] = [
     summary:
       "A role-based animal adoption platform that connects adopters with NGOs through live listings and approval workflows.",
     categories: ["Web"],
+    group: "Full Stack",
     stack: ["React", "TypeScript", "React Query", "Tailwind CSS", "Vite"],
     year: "2026",
     live: "https://belong-gilt.vercel.app/",
@@ -46,6 +51,7 @@ export const projects: Project[] = [
     title: "Lunivo",
     summary: "An investment tracker for young investors to follow their holdings and see how their money grows.",
     categories: ["Web", "Quant"],
+    group: "Full Stack",
     stack: ["React", "TypeScript"],
     live: "https://lunivo.vercel.app/",
     tint: ["#8fb3a0", "#0f2219"],
@@ -56,6 +62,7 @@ export const projects: Project[] = [
     // placeholder: replace with a one-line description of what ParseMind does
     summary: "An AI project built with Python. Description coming soon.",
     categories: ["AI/ML"],
+    group: "AI/ML",
     stack: ["Python", "AI"],
     live: "https://parse-mind-five.vercel.app/",
     tint: ["#a99ae8", "#16112e"],
@@ -65,6 +72,7 @@ export const projects: Project[] = [
     title: "LeetGitSync",
     summary: "A Chrome extension that pushes every accepted LeetCode solution to GitHub automatically.",
     categories: ["Web"],
+    group: "Full Stack",
     stack: ["JavaScript", "Chrome Extension", "GitHub API"],
     tint: ["#e8c36b", "#241c08"],
   },
@@ -74,6 +82,7 @@ export const projects: Project[] = [
     summary:
       "EDA and forecasting on about 400K FBI crime records, with a Looker Studio dashboard of hotspots, peak hours and yearly trends.",
     categories: ["Data"],
+    group: "AI/ML",
     stack: ["Python", "Google Colab", "Looker Studio"],
     tint: ["#7fa6d9", "#0d1726"],
   },
@@ -83,6 +92,7 @@ export const projects: Project[] = [
     summary:
       "Feature engineering and hypothesis testing on 48K+ census records to understand and predict income, visualised in Tableau.",
     categories: ["Data", "AI/ML"],
+    group: "AI/ML",
     stack: ["Python", "Pandas", "NumPy", "Tableau"],
     year: "2026",
     tint: ["#e88fa6", "#2a0f17"],
@@ -92,6 +102,7 @@ export const projects: Project[] = [
     title: "Market Forecasting",
     summary: "Time-series forecasting of market prices with ARIMA and Prophet, presented in a Power BI dashboard.",
     categories: ["Quant", "Data"],
+    group: "AI/ML",
     stack: ["Python", "ARIMA", "Prophet", "Power BI"],
     tint: ["#c9a2e0", "#1d1026"],
   },
