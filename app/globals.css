@@ -447,8 +447,9 @@ body {
 
 .hero-tagline {
   margin-top: var(--space-3);
-  max-width: 38ch;
+  max-width: 48ch;
   font-weight: 300;
+  color: #d6d2cc; /* a lighter grey than the rest of the body text */
 }
 
 .hero-actions {

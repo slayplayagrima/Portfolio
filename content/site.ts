@@ -5,7 +5,7 @@ export const site = {
   name: { first: "Agrima", last: "Gusain" },
   role: "Full-Stack, AI & Quant Developer",
   tagline:
-    "I build data-driven web apps and quantitative research tools, from real-time trading platforms to alpha signals.",
+    "I'm an AI/ML engineer passionate about building intelligent systems that solve real-world problems. I work across machine learning, deep learning, quantitative research, and full-stack development, turning ideas into practical, scalable products.",
   location: "Dehradun, India",
   label: "Portfolio — 2026",
   availability: {
