@@ -24,14 +24,31 @@ export default function FlowerCanvas({
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    let renderer: ReturnType<typeof createFlowerRenderer> = null;
-    try {
-      renderer = createFlowerRenderer(canvas, buildFlower());
-    } catch {
-      // No WebGL (old device or blocked): leave the canvas empty.
-    }
+    const scene = buildFlower();
+    const make = () => {
+      try {
+        return createFlowerRenderer(canvas, scene);
+      } catch {
+        // No WebGL (old device or blocked): leave the canvas empty.
+        return null;
+      }
+    };
+    let renderer = make();
     if (!renderer) return;
-    const r = renderer;
+
+    // If the GPU drops the context (sleep, driver reset, too many tabs),
+    // wait for the browser to restore it and rebuild the flower.
+    const onLost = (e: Event) => {
+      e.preventDefault();
+      renderer = null;
+    };
+    const onRestored = () => {
+      renderer = make();
+      resize();
+      if (still) renderer?.draw(0, 0, 0);
+    };
+    canvas.addEventListener("webglcontextlost", onLost);
+    canvas.addEventListener("webglcontextrestored", onRestored);
 
     // Pointer position in -1..1. The flower eases toward it at the same
     // rate on every screen, whatever its refresh rate.
@@ -44,7 +61,7 @@ export default function FlowerCanvas({
 
     const resize = () => {
       const { width, height } = canvas.getBoundingClientRect();
-      r.resize(width, height, Math.min(window.devicePixelRatio || 1, 2));
+      renderer?.resize(width, height, Math.min(window.devicePixelRatio || 1, 2));
     };
     const ro = new ResizeObserver(resize);
     ro.observe(canvas);
@@ -52,12 +69,14 @@ export default function FlowerCanvas({
 
     if (still) {
       // One frame after layout settles; no loop and no cursor tilt.
-      const id = requestAnimationFrame(() => r.draw(0, 0, 0));
+      const id = requestAnimationFrame(() => renderer?.draw(0, 0, 0));
       return () => {
         cancelAnimationFrame(id);
         ro.disconnect();
         window.removeEventListener("pointermove", onPointer);
-        r.destroy();
+        canvas.removeEventListener("webglcontextlost", onLost);
+        canvas.removeEventListener("webglcontextrestored", onRestored);
+        renderer?.destroy();
       };
     }
 
@@ -65,14 +84,16 @@ export default function FlowerCanvas({
       const k = 1 - Math.exp(-dt * 5);
       mouse.x += (mouse.tx - mouse.x) * k;
       mouse.y += (mouse.ty - mouse.y) * k;
-      r.draw(t * SPEED, mouse.x, mouse.y);
+      renderer?.draw(t * SPEED, mouse.x, mouse.y);
     };
 
     return () => {
       frameRef.current = null;
       ro.disconnect();
       window.removeEventListener("pointermove", onPointer);
-      r.destroy();
+      canvas.removeEventListener("webglcontextlost", onLost);
+      canvas.removeEventListener("webglcontextrestored", onRestored);
+      renderer?.destroy();
     };
   }, [still]);
 
