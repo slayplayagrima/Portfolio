@@ -1,12 +1,13 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import type { Project } from "@/content/projects";
 import Chip from "@/components/ui/Chip";
 
-// One project: a cover (real screenshot, or a generated stippled cover in the
+// One project card, linking to its case study page: a cover (real screenshot, or a generated stippled cover in the
 // project's colours), then its number, title, summary and stack.
 export default function ProjectCard({ project, index }: { project: Project; index: number }) {
-  const { title, summary, categories, stack, year, live, image, tint } = project;
+  const { title, summary, categories, stack, year, image, tint } = project;
   const coverStyle = { "--tint-a": tint[0], "--tint-b": tint[1] } as CSSProperties;
 
   const body = (
@@ -20,13 +21,11 @@ export default function ProjectCard({ project, index }: { project: Project; inde
             {title}
           </span>
         )}
-        {live && (
-          <span className="card-arrow" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-              <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </span>
-        )}
+        <span className="card-arrow" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </span>
       </div>
       <div className="card-meta">
         <span className="card-index t-label">{String(index + 1).padStart(2, "0")}</span>
@@ -47,11 +46,9 @@ export default function ProjectCard({ project, index }: { project: Project; inde
     </>
   );
 
-  return live ? (
-    <a className="card" href={live} target="_blank" rel="noreferrer" aria-label={`${title}, open live site`}>
+  return (
+    <Link className="card" href={`/work/${project.slug}`} aria-label={`${title} case study`}>
       {body}
-    </a>
-  ) : (
-    <div className="card">{body}</div>
+    </Link>
   );
 }

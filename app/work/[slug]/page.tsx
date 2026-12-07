@@ -1,0 +1,35 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import Nav from "@/components/Nav";
+import { projects } from "@/content/projects";
+
+type Params = { params: Promise<{ slug: string }> };
+
+// One page per project, built ahead of time.
+export function generateStaticParams() {
+  return projects.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const { slug } = await params;
+  const p = projects.find((x) => x.slug === slug);
+  return p ? { title: `${p.title} — Agrima Gusain`, description: p.summary } : {};
+}
+
+export default async function ProjectPage({ params }: Params) {
+  const { slug } = await params;
+  const index = projects.findIndex((x) => x.slug === slug);
+  if (index === -1) notFound();
+  const project = projects[index];
+
+  return (
+    <>
+      <Nav />
+      <main className="case">
+        <div className="container">
+          <h1 className="t-h2">{project.title}</h1>
+        </div>
+      </main>
+    </>
+  );
+}

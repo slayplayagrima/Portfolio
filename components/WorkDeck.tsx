@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type CSSProperties, type ReactNode } from "react";
+import Link from "next/link";
 import {
   AnimatePresence,
   motion,
@@ -42,20 +43,12 @@ function StackCover({ p, i, n, progress }: { p: Project; i: number; n: number; p
   return (
     <div className="deck-slot" style={{ height: `${SLOT}vh`, marginBottom: `${GAP}vh` }}>
       <motion.div className="deck-print" style={{ rotate, scale, filter }}>
-        <a
-          className="card-cover deck-cover"
-          style={style}
-          href={p.live}
-          target="_blank"
-          rel="noreferrer"
-          aria-label={p.live ? `${p.title}, open live site` : p.title}
-          tabIndex={p.live ? 0 : -1}
-        >
+        <Link className="card-cover deck-cover" style={style} href={`/work/${p.slug}`} aria-label={`${p.title} case study`}>
           <span className="card-cover-bg" aria-hidden="true" />
           <span className="card-cover-word" aria-hidden="true">
             {p.title}
           </span>
-        </a>
+        </Link>
       </motion.div>
     </div>
   );
@@ -85,13 +78,18 @@ function StoryText({ p, k }: { p: Project; k: number }) {
       ))}
     </ul>,
   ];
-  if (p.live) {
-    lines.push(
-      <a key="l" className="deck-link" href={p.live} target="_blank" rel="noreferrer">
-        View live project <span aria-hidden="true">↗</span>
-      </a>,
-    );
-  }
+  lines.push(
+    <div key="l" className="deck-links">
+      <Link className="deck-link" href={`/work/${p.slug}`}>
+        View case study <span aria-hidden="true">→</span>
+      </Link>
+      {p.live && (
+        <a className="deck-link deck-link-soft" href={p.live} target="_blank" rel="noreferrer">
+          Live site <span aria-hidden="true">↗</span>
+        </a>
+      )}
+    </div>,
+  );
   return (
     <motion.div
       key={p.slug}

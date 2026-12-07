@@ -839,9 +839,19 @@ body {
   color: var(--ink-soft);
 }
 
+.deck-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  margin-top: var(--space-6);
+}
+
+.deck-link-soft {
+  color: var(--ink-soft) !important;
+}
+
 .deck-link {
   display: inline-block;
-  margin-top: var(--space-6);
   font-size: var(--text-base);
   color: var(--accent);
   text-decoration: none;
@@ -1001,7 +1011,7 @@ body {
     transform: scale(1) rotate(0deg);
   }
 
-  a.card:hover .card-title {
+  .card:hover .card-title {
     color: var(--accent);
   }
 }
