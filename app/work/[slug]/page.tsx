@@ -4,6 +4,7 @@ import Nav from "@/components/Nav";
 import CaseHeader from "@/components/case/CaseHeader";
 import CaseMeta from "@/components/case/CaseMeta";
 import CaseGallery from "@/components/case/CaseGallery";
+import MoreWork from "@/components/case/MoreWork";
 import { projects } from "@/content/projects";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -33,6 +34,7 @@ export default async function ProjectPage({ params }: Params) {
           <CaseHeader project={project} index={index} />
           <CaseMeta project={project} />
           <CaseGallery project={project} />
+          <MoreWork index={index} />
         </div>
       </main>
     </>

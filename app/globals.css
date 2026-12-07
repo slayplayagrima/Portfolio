@@ -1186,3 +1186,104 @@ a.card:focus-visible .card-arrow {
     aspect-ratio: 4 / 3;
   }
 }
+
+/* ---------- More work ---------- */
+.more {
+  margin-top: clamp(120px, 14vw, 200px);
+  padding: clamp(48px, 6vw, 80px) 0 clamp(80px, 10vw, 140px);
+  border-top: 1px solid var(--line);
+}
+
+.more-label {
+  color: var(--accent);
+}
+
+.more-next {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-6);
+  margin-top: var(--space-4);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* A soft glow in the next project's colour fades in on hover. */
+.more-next-glow {
+  position: absolute;
+  inset: -20% -5%;
+  z-index: -1;
+  background: radial-gradient(50% 60% at 30% 50%, var(--tint-a), transparent 70%);
+  opacity: 0;
+  filter: blur(40px);
+  transition: opacity 0.8s ease;
+}
+
+.more-next-title {
+  font-family: var(--font-serif);
+  font-size: clamp(3.5rem, 1rem + 10vw, 10rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  transition: color 0.5s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.more-next-arrow {
+  font-size: clamp(2.5rem, 1rem + 5vw, 6rem);
+  font-weight: 200;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.more-next:hover .more-next-glow {
+  opacity: 0.35;
+}
+
+.more-next:hover .more-next-title {
+  color: var(--accent);
+  font-style: italic;
+  transform: translateX(12px);
+}
+
+.more-next:hover .more-next-arrow {
+  transform: translateX(16px);
+}
+
+.more-next:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 8px;
+}
+
+.more-others {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-4) var(--space-8);
+  margin-top: clamp(40px, 5vw, 64px);
+}
+
+.more-others ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.more-other {
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  font-weight: 300;
+  color: var(--ink-soft);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.more-other:hover {
+  color: var(--accent);
+}
+
+.more-all {
+  font-style: italic;
+}
