@@ -1109,3 +1109,29 @@ a.card:focus-visible .card-arrow {
   flex-wrap: wrap;
   gap: var(--space-3);
 }
+
+.case-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-6);
+  margin: clamp(56px, 7vw, 96px) 0 0;
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--line);
+}
+
+.case-meta-item dt {
+  margin-bottom: var(--space-3);
+}
+
+.case-meta-item dd {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+.case-meta-stack {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

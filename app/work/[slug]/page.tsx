@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Nav from "@/components/Nav";
 import CaseHeader from "@/components/case/CaseHeader";
+import CaseMeta from "@/components/case/CaseMeta";
 import { projects } from "@/content/projects";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -29,6 +30,7 @@ export default async function ProjectPage({ params }: Params) {
       <main className="case">
         <div className="container">
           <CaseHeader project={project} index={index} />
+          <CaseMeta project={project} />
         </div>
       </main>
     </>
