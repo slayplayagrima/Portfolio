@@ -12,11 +12,19 @@ export default function ProjectCard({ project, index }: { project: Project; inde
   const body = (
     <>
       <div className="card-cover" style={coverStyle}>
+        <span className="card-cover-bg" aria-hidden="true" />
         {image ? (
           <Image src={image} alt={`${title} screenshot`} fill sizes="(max-width: 820px) 100vw, 50vw" className="card-image" />
         ) : (
           <span className="card-cover-word" aria-hidden="true">
             {title}
+          </span>
+        )}
+        {live && (
+          <span className="card-arrow" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
           </span>
         )}
       </div>

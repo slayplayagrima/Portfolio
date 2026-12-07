@@ -718,13 +718,21 @@ body {
   aspect-ratio: 4 / 3;
   border-radius: var(--radius-md);
   border: 1px solid var(--line);
-  /* Generated cover: a soft glow of the project's colour on near-black,
-     with a fine stipple of dots like the flower. */
+  isolation: isolate;
+}
+
+/* Generated cover: a soft glow of the project's colour on near-black,
+   with a fine stipple of dots like the flower. Its own layer so it can
+   zoom on hover while the card's rounded corners stay put. */
+.card-cover-bg {
+  position: absolute;
+  inset: 0;
   background:
     radial-gradient(rgb(255 255 255 / 0.09) 0.6px, transparent 0.9px) 0 0 / 6px 6px,
     radial-gradient(120% 90% at 78% 18%, var(--tint-a), transparent 58%),
     radial-gradient(90% 80% at 10% 100%, var(--tint-b), transparent 70%),
     #0b0a0a;
+  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .card-cover::after {
@@ -852,4 +860,83 @@ body {
 .work-filter-count {
   font-size: var(--text-xs);
   opacity: 0.6;
+}
+
+/* ---------- Card hover ---------- */
+.card-cover-word,
+.card-image {
+  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-arrow {
+  position: absolute;
+  z-index: 2;
+  top: var(--space-4);
+  right: var(--space-4);
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--on-dark);
+  opacity: 0;
+  transform: scale(0.6) rotate(-45deg);
+  transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-title {
+  transition: color 0.4s ease;
+}
+
+@media (hover: hover) {
+  .card:hover .card-cover-bg,
+  .card:hover .card-image {
+    transform: scale(1.06);
+  }
+
+  .card:hover .card-cover-word {
+    transform: translateX(8px);
+  }
+
+  .card:hover .card-arrow {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+
+  a.card:hover .card-title {
+    color: var(--accent);
+  }
+}
+
+/* Keyboard users get the same cue. */
+a.card:focus-visible {
+  outline: none;
+}
+
+a.card:focus-visible .card-cover {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+a.card:focus-visible .card-arrow {
+  opacity: 1;
+  transform: none;
+}
+
+/* Touch screens: show the arrow all the time on linked cards. */
+@media (hover: none) {
+  .card-arrow {
+    opacity: 1;
+    transform: scale(0.85);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-cover-bg,
+  .card-image,
+  .card-cover-word,
+  .card-arrow {
+    transition: opacity 0.3s ease;
+  }
 }
