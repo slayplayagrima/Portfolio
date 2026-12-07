@@ -798,12 +798,9 @@ body {
 
 /* The right column sits lower, for a relaxed editorial rhythm. */
 @media (min-width: 821px) {
+  /* Padding rather than transform, so it doesn't fight the animations. */
   .work-grid > li:nth-child(even) {
-    transform: translateY(clamp(48px, 8vw, 128px));
-  }
-
-  .work-grid {
-    padding-bottom: clamp(48px, 8vw, 128px);
+    padding-top: clamp(48px, 8vw, 128px);
   }
 }
 

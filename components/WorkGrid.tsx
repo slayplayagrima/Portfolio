@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion, MotionConfig } from "framer-motion";
+import { ease } from "@/lib/motion";
 import ProjectCard from "@/components/ProjectCard";
 import { categories, projects } from "@/content/projects";
 
@@ -13,7 +15,7 @@ export default function WorkGrid() {
   const count = (c: Filter) => (c === "All" ? projects.length : projects.filter((p) => p.categories.includes(c)).length);
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <div className="work-filters" role="group" aria-label="Filter projects">
         {categories.map((c) => (
           <button
@@ -29,12 +31,24 @@ export default function WorkGrid() {
         ))}
       </div>
       <ul className="work-grid">
-        {shown.map((p) => (
-          <li key={p.slug}>
-            <ProjectCard project={p} index={projects.indexOf(p)} />
-          </li>
-        ))}
+        <AnimatePresence mode="popLayout" initial={false}>
+          {shown.map((p, i) => (
+            <motion.li
+              key={p.slug}
+              layout
+              // Rise in the first time each card scrolls into view; the
+              // right column follows the left a beat later.
+              initial={{ opacity: 0, y: 64 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 24, transition: { duration: 0.3 } }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 1.1, ease, delay: (i % 2) * 0.15, layout: { duration: 0.7, ease } }}
+            >
+              <ProjectCard project={p} index={projects.indexOf(p)} />
+            </motion.li>
+          ))}
+        </AnimatePresence>
       </ul>
-    </>
+    </MotionConfig>
   );
 }
