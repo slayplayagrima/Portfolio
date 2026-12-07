@@ -1,7 +1,8 @@
 /* ---------- Design tokens ---------- */
 :root {
   color-scheme: dark;
-  /* Colors: black background, warm light text, one burnt-orange accent */
+  /* Colors: black background, warm light text, one blush-pink accent
+     taken from the lily petals */
   --bg: #000000;
   --surface: #121110;
   --ink: #f4f2ee;
@@ -12,8 +13,9 @@
   --dark-surface: #1a1917;
   --on-dark: #0b0a09;
   --on-dark-soft: #5f5b55;
-  --accent: #e2703a;
-  --accent-soft: rgb(226 112 58 / 0.14);
+  --accent: #e8a3b8;
+  --accent-strong: #d6457a;
+  --accent-soft: rgb(232 163 184 / 0.12);
   --live: #3fb950;
 
   /* Spacing scale (4px base) */
