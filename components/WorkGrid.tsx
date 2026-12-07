@@ -36,12 +36,12 @@ export default function WorkGrid() {
             <motion.li
               key={p.slug}
               layout
-              // Rise in the first time each card scrolls into view; the
-              // right column follows the left a beat later.
+              // Rise in every time a card scrolls into view and sink back out
+              // as it leaves; the right column follows the left a beat later.
               initial={{ opacity: 0, y: 64 }}
               whileInView={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 24, transition: { duration: 0.3 } }}
-              viewport={{ once: true, amount: 0.2 }}
+              viewport={{ once: false, amount: 0.2 }}
               transition={{ duration: 1.1, ease, delay: (i % 2) * 0.15, layout: { duration: 0.7, ease } }}
             >
               <ProjectCard project={p} index={projects.indexOf(p)} />

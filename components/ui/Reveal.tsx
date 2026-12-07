@@ -4,7 +4,8 @@ import type { ReactNode } from "react";
 import { motion } from "framer-motion";
 import { ease } from "@/lib/motion";
 
-// Fades and rises its children into place the first time they scroll in.
+// Fades and rises its children in each time they scroll into view, and
+// fades them back out as they leave, in either direction.
 export default function Reveal({
   children,
   delay = 0,
@@ -19,7 +20,7 @@ export default function Reveal({
       className={className}
       initial={{ opacity: 0, y: 32 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.3 }}
+      viewport={{ once: false, amount: 0.3 }}
       transition={{ duration: 1, ease, delay }}
     >
       {children}
