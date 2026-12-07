@@ -1,9 +1,9 @@
 import SectionHeading from "@/components/ui/SectionHeading";
-import WorkGrid from "@/components/WorkGrid";
+import WorkDeck from "@/components/WorkDeck";
 import Reveal from "@/components/ui/Reveal";
 import { projects } from "@/content/projects";
 
-// Selected Work: a filterable grid of project cards.
+// Selected Work: filters, then a deck of projects that stacks as you scroll.
 export default function Work() {
   return (
     <section id="work" className="section work" aria-labelledby="work-title">
@@ -19,7 +19,7 @@ export default function Work() {
           </span>
         </SectionHeading>
         </Reveal>
-        <WorkGrid />
+        <WorkDeck />
       </div>
     </section>
   );
