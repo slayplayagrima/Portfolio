@@ -1047,3 +1047,65 @@ a.card:focus-visible .card-arrow {
     transition: opacity 0.3s ease;
   }
 }
+
+/* ---------- Case study ---------- */
+.case {
+  padding-top: clamp(48px, 8vw, 120px);
+}
+
+.case-back {
+  display: inline-flex;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+  text-decoration: none;
+  transition: color 0.3s ease, gap 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.case-back:hover {
+  gap: var(--space-3);
+  color: var(--accent);
+}
+
+.case-kicker {
+  margin-top: clamp(40px, 6vw, 72px);
+  color: var(--accent);
+}
+
+.case-title {
+  margin-top: var(--space-4);
+  font-family: var(--font-serif);
+  font-size: clamp(4rem, 1.5rem + 10vw, 11rem);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.case-summary {
+  margin-top: var(--space-6);
+  max-width: 34ch;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem);
+  font-weight: 300;
+  line-height: 1.3;
+  color: #d6d2cc;
+}
+
+.case-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  margin-top: clamp(40px, 5vw, 64px);
+}
+
+.case-tags {
+  margin: 0;
+}
+
+.case-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}

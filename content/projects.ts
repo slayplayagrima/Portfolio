@@ -5,6 +5,19 @@ export type Category = "Web" | "AI/ML" | "Data" | "Quant";
 // The two groups the Work filters use.
 export type Group = "AI/ML" | "Full Stack";
 
+// Extra detail for a project's case study page. Everything is optional, and
+// the page only shows what is filled in.
+export type CaseStudy = {
+  role?: string;
+  timeline?: string;
+  team?: string;
+  overview?: string;
+  highlights?: { title: string; body: string }[];
+  outcome?: string;
+  // Screenshots in public/work/, e.g. "/work/ascend-1.png".
+  shots?: string[];
+};
+
 export type Project = {
   slug: string;
   title: string;
@@ -14,7 +27,9 @@ export type Project = {
   stack: string[];
   year?: string;
   live?: string;
+  github?: string;
   image?: string;
+  caseStudy?: CaseStudy;
   // Two colours for the generated cover when there is no screenshot.
   tint: [string, string];
 };
