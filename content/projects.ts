@@ -48,6 +48,30 @@ export const projects: Project[] = [
     year: "2025",
     live: "https://ascendproject.vercel.app/",
     tint: ["#d6457a", "#3b0f1f"],
+    caseStudy: {
+      role: "Full-stack developer",
+      timeline: "December 2025",
+      overview:
+        "Ascend is a trading simulator for practising with real market data without risking real money. Prices stream in live, trades execute instantly, and the dashboard tracks profit and loss as the market moves.",
+      highlights: [
+        {
+          title: "Real-time market sync",
+          body: "Live stock market APIs feed a Socket.IO WebSocket layer, so every open portfolio updates the moment prices change.",
+        },
+        {
+          title: "Trade execution and PnL",
+          body: "Buy and sell workflows with profit and loss computed on the server, plus holdings management and dynamic capital tracking.",
+        },
+        {
+          title: "Data model and security",
+          body: "A PostgreSQL schema designed with Prisma ORM, JWT-based authentication and protected routes.",
+        },
+        {
+          title: "Analytics dashboards",
+          body: "Portfolio performance metrics, watchlists and live trend charts that make the numbers easy to read at a glance.",
+        },
+      ],
+    },
   },
   {
     slug: "belong",
