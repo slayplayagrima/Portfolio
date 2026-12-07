@@ -16,6 +16,8 @@
   --accent: #e8a3b8;
   --accent-strong: #d6457a;
   --accent-soft: rgb(232 163 184 / 0.12);
+  /* Warm light behind the flower, top right */
+  --glow: rgb(226 112 58 / 0.14);
   --live: #3fb950;
 
   /* Spacing scale (4px base) */
@@ -149,7 +151,7 @@ body {
   min-height: 100dvh;
   overflow-x: hidden;
   background:
-    radial-gradient(1200px 600px at 85% -10%, var(--accent-soft), transparent 60%),
+    radial-gradient(1200px 600px at 85% -10%, var(--glow), transparent 60%),
     var(--bg);
 }
 
