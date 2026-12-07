@@ -9,7 +9,14 @@ import { useFrameLoop, type FrameFn } from "@/lib/useFrameLoop";
 const SPEED = 1.6;
 
 // Draws the animated flower into a canvas that fills its parent.
-export default function FlowerCanvas({ className = "" }: { className?: string }) {
+export default function FlowerCanvas({
+  className = "",
+  still = false,
+}: {
+  className?: string;
+  // Draw a single frame and stop (for reduced-motion users).
+  still?: boolean;
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const frameRef = useRef<FrameFn | null>(null);
 
@@ -43,6 +50,17 @@ export default function FlowerCanvas({ className = "" }: { className?: string })
     ro.observe(canvas);
     resize();
 
+    if (still) {
+      // One frame after layout settles; no loop and no cursor tilt.
+      const id = requestAnimationFrame(() => r.draw(0, 0, 0));
+      return () => {
+        cancelAnimationFrame(id);
+        ro.disconnect();
+        window.removeEventListener("pointermove", onPointer);
+        r.destroy();
+      };
+    }
+
     frameRef.current = (dt, t) => {
       const k = 1 - Math.exp(-dt * 5);
       mouse.x += (mouse.tx - mouse.x) * k;
@@ -56,7 +74,7 @@ export default function FlowerCanvas({ className = "" }: { className?: string })
       window.removeEventListener("pointermove", onPointer);
       r.destroy();
     };
-  }, []);
+  }, [still]);
 
   useFrameLoop(canvasRef, useCallback(() => frameRef.current, []));
 
