@@ -1,13 +1,15 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { createPetalFall } from "@/lib/flower/petals";
+import { useFrameLoop, type FrameFn } from "@/lib/useFrameLoop";
 
 // A full-screen layer of petals. They start at the element marked
 // [data-petal-source] and stop at the element marked [data-petal-stop]
 // (the footer). It never catches clicks.
 export default function FallingPetals({ max = 24 }: { max?: number }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const frameRef = useRef<FrameFn | null>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -31,23 +33,15 @@ export default function FallingPetals({ max = 24 }: { max?: number }) {
     window.addEventListener("resize", resize);
     resize();
 
-    let raf = 0;
-    let t = 0;
-    let last = 0;
-    const loop = (now: number) => {
-      const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
-      last = now;
-      t += dt;
-      fall.step(dt, t);
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
+    frameRef.current = (dt, t) => fall.step(dt, t);
 
     return () => {
-      cancelAnimationFrame(raf);
+      frameRef.current = null;
       window.removeEventListener("resize", resize);
     };
   }, [max]);
+
+  useFrameLoop(canvasRef, useCallback(() => frameRef.current, []));
 
   return <canvas ref={canvasRef} className="petals-canvas" aria-hidden="true" />;
 }
