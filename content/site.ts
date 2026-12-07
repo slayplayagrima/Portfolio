@@ -23,7 +23,7 @@ export const socials = [
 ];
 
 export const navLinks = [
-  { label: "Work", href: "#work", count: "05" },
+  { label: "Work", href: "#work", count: "08" },
   { label: "Services", href: "#services", count: "05" },
   { label: "Experience", href: "#experience", count: "04" },
   { label: "Contact", href: "#contact" },
