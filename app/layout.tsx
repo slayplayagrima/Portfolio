@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/manrope";
 import "./globals.css";
+import Grain from "@/components/Grain";
 
 export const metadata: Metadata = {
   title: "Agrima Gusain",
@@ -14,7 +15,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        {children}
+        <Grain />
+      </body>
     </html>
   );
 }
