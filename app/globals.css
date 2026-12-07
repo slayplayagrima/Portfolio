@@ -1135,3 +1135,54 @@ a.card:focus-visible .card-arrow {
   padding: 0;
   list-style: none;
 }
+
+.case-gallery {
+  margin-top: clamp(64px, 8vw, 120px);
+}
+
+.case-hero {
+  aspect-ratio: 16 / 9;
+  border-radius: 28px;
+}
+
+.case-hero-inner {
+  position: absolute;
+  inset: -8% 0;
+}
+
+.case-hero-word {
+  left: clamp(24px, 4vw, 56px);
+  bottom: clamp(16px, 3vw, 40px);
+  font-size: clamp(3rem, 1.5rem + 6vw, 8rem);
+}
+
+.case-shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 3vw, 40px);
+  margin: clamp(16px, 3vw, 40px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-shot {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+}
+
+.case-shot img {
+  object-fit: cover;
+}
+
+@media (max-width: 820px) {
+  .case-shots {
+    grid-template-columns: 1fr;
+  }
+
+  .case-hero {
+    aspect-ratio: 4 / 3;
+  }
+}
