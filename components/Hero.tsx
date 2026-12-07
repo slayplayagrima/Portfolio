@@ -98,6 +98,17 @@ export default function Hero() {
             </motion.div>
           </div>
         </div>
+
+        <motion.a
+          href="#work"
+          className="hero-scroll t-label"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1, delay: 2.2 }}
+        >
+          <span className="hero-scroll-line" aria-hidden="true" />
+          Scroll
+        </motion.a>
       </section>
     </MotionConfig>
   );
