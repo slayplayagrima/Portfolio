@@ -4,8 +4,8 @@ import FlowerCanvas from "@/components/flower/FlowerCanvas";
 import FallingPetals from "@/components/flower/FallingPetals";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 
-// Falling petals are switched off for now. Set to true to bring them back.
-const SHOW_PETALS = false;
+// Set to false to switch the falling petals off.
+const SHOW_PETALS = true;
 
 // The flower in the hero, plus the page-wide layer of falling petals.
 // Petals start at this flower and stop at the element marked [data-petal-stop].

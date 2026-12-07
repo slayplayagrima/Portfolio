@@ -34,15 +34,15 @@ function makePetal(x: number, y: number, scale: number): Petal {
   return {
     x,
     y,
-    vy: rnd(45, 85),
+    vy: rnd(30, 58),
     size: rnd(10, 20) * scale,
     sway: rnd(20, 50),
-    swaySpeed: rnd(0.9, 1.7),
+    swaySpeed: rnd(0.7, 1.3),
     phase: rnd(0, Math.PI * 2),
     spin: rnd(-0.9, 0.9),
     angle: rnd(0, Math.PI * 2),
     flip: rnd(0, Math.PI * 2),
-    flipSpeed: rnd(1.6, 3.4),
+    flipSpeed: rnd(1.2, 2.6),
     variant: Math.floor(Math.random() * VARIANTS),
     alpha: 0,
   };
@@ -178,7 +178,7 @@ function drawPetal(ctx: CanvasRenderingContext2D, p: Petal, s: Sprites) {
   ctx.restore();
 }
 
-export function createPetalFall(canvas: HTMLCanvasElement, sources: PetalSources, max = 24) {
+export function createPetalFall(canvas: HTMLCanvasElement, sources: PetalSources, max = 12) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return null;
   const sheet = getSprites();
@@ -218,7 +218,7 @@ export function createPetalFall(canvas: HTMLCanvasElement, sources: PetalSources
     spawnTimer -= dt;
     if (spawnTimer <= 0 && petals.length < max) {
       spawn(stopY);
-      spawnTimer = rnd(0.25, 0.6);
+      spawnTimer = rnd(0.7, 1.4);
     }
 
     ctx!.clearRect(0, 0, w, h);
