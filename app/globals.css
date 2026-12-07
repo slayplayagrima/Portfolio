@@ -30,6 +30,7 @@
 
   /* Type */
   --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces Variable", ui-serif, Georgia, serif;
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;
@@ -92,20 +93,28 @@ p {
   margin: 0;
 }
 
+/* Headings use Fraunces: a soft, light serif that matches the flower. */
 .t-display {
+  font-family: var(--font-serif);
   font-size: var(--text-display);
-  font-weight: 800;
-  line-height: 0.9;
-  letter-spacing: -0.04em;
-  text-transform: uppercase;
+  font-weight: 300;
+  font-optical-sizing: auto;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
 }
 
 .t-h2 {
+  font-family: var(--font-serif);
   font-size: var(--text-2xl);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  text-transform: uppercase;
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.t-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 300;
 }
 
 .t-h3 {
