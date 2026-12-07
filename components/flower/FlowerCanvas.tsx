@@ -1,24 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { buildFlower } from "@/lib/flower/geometry";
 import { createFlowerRenderer } from "@/lib/flower/renderer";
-import { useFrameLoop, type FrameFn } from "@/lib/useFrameLoop";
 
 // How fast the flower sways and breathes (1 = original pace).
 const SPEED = 1.6;
 
 // Draws the animated flower into a canvas that fills its parent.
-export default function FlowerCanvas({
-  className = "",
-  still = false,
-}: {
-  className?: string;
-  // Draw a single frame and stop (for reduced-motion users).
-  still?: boolean;
-}) {
+export default function FlowerCanvas({ className = "" }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const frameRef = useRef<FrameFn | null>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -50,33 +41,28 @@ export default function FlowerCanvas({
     ro.observe(canvas);
     resize();
 
-    if (still) {
-      // One frame after layout settles; no loop and no cursor tilt.
-      const id = requestAnimationFrame(() => r.draw(0, 0, 0));
-      return () => {
-        cancelAnimationFrame(id);
-        ro.disconnect();
-        window.removeEventListener("pointermove", onPointer);
-        r.destroy();
-      };
-    }
-
-    frameRef.current = (dt, t) => {
+    let raf = 0;
+    let t = 0;
+    let last = 0;
+    const loop = (now: number) => {
+      const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
+      last = now;
+      t += dt * SPEED;
       const k = 1 - Math.exp(-dt * 5);
       mouse.x += (mouse.tx - mouse.x) * k;
       mouse.y += (mouse.ty - mouse.y) * k;
-      r.draw(t * SPEED, mouse.x, mouse.y);
+      r.draw(t, mouse.x, mouse.y);
+      raf = requestAnimationFrame(loop);
     };
+    raf = requestAnimationFrame(loop);
 
     return () => {
-      frameRef.current = null;
+      cancelAnimationFrame(raf);
       ro.disconnect();
       window.removeEventListener("pointermove", onPointer);
       r.destroy();
     };
-  }, [still]);
-
-  useFrameLoop(canvasRef, useCallback(() => frameRef.current, []));
+  }, []);
 
   return <canvas ref={canvasRef} className={`flower-canvas ${className}`.trim()} aria-hidden="true" />;
 }
